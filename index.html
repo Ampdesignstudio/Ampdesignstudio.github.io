@@ -1088,6 +1088,8 @@ body:not([data-view="home"]) #home{opacity:1!important;height:0!important}
 @media (min-width:761px) and (max-width:1100px){#scene .index{bottom:max(22vh,150px)!important}#scene #rows{row-gap:14px!important}}
 @media (max-width:760px){#rows{grid-template-columns:1fr!important;row-gap:18px!important}.card b,.c-rb b,.c-ms b,.c-dc b,.c-ts b{font-size:32px!important}.card-sub{white-space:normal!important}}
 @media (max-width:760px){.card-txt{background:rgba(6,8,12,.62)!important;backdrop-filter:blur(4px);padding:12px 14px!important;border-radius:3px}}
+.card-top,.card-sub{display:none!important}
+.card-txt{padding-top:14px!important}
 </style>
 <script>(()=>{const set=()=>document.documentElement.style.setProperty('--vh',innerHeight+'px');set();addEventListener('resize',set);addEventListener('load',set);if(window.ResizeObserver)new ResizeObserver(set).observe(document.documentElement);if(window.visualViewport)visualViewport.addEventListener('resize',set)})();</script>
 </head>
