@@ -1762,13 +1762,12 @@ skyline('far',1600,700,{line:'#1a2536',mast:true,wMin:30,wVar:70,hMin:180,hVar:3
   /* uplights on the catwalk */
   [X+W*.15,X+W*.5,X+W*.85].forEach(x=>o+=`<polygon points="${f(x-4)},${cy} ${f(x+4)},${cy} ${f(x+34)},${fy} ${f(x-34)},${fy}" fill="url(#upl)"/><rect x="${f(x-5)}" y="${cy-5}" width="10" height="5" fill="#2a3446"/><rect x="${f(x-3)}" y="${cy-6}" width="6" height="1.5" fill="#fff1d0" opacity=".9"/>`);
   /* letter housings (cans), offset behind */
-  o+=`<use href="#amp" x="${X+3}" y="${Y+4}" width="${W}" height="${H}" fill="#0d1219" stroke="#1e2838" stroke-width=".9"/>`;
+  o+=`<use href="#amp" x="${X+3}" y="${Y+4}" width="${W}" height="${H}" fill="#0d1219" stroke="#0d1219" stroke-width="1.2" stroke-linejoin="round"/>`;
   /* stand-off brackets */
   [[.18,.6],[.42,.22],[.5,.08],[.62,.45],[.75,.5],[.88,.6],[.7,.9]].forEach(([u,v])=>o+=`<rect x="${f(X+W*u-1)}" y="${f(Y+H*v)}" width="2" height="7" fill="#2a3446"/>`);
   /* the neon: dim fill, bright tube along every edge, hot core */
-  o+=`<g class="neon"><use href="#amp" x="${X}" y="${Y}" width="${W}" height="${H}" fill="#ff9a30" opacity=".18"/>
-       <g filter="url(#neonGlow)"><use href="#amp" x="${X}" y="${Y}" width="${W}" height="${H}" fill="none" stroke="#ffa43a" stroke-width=".9"/></g>
-       <use href="#amp" x="${X}" y="${Y}" width="${W}" height="${H}" fill="none" stroke="#fff1d0" stroke-width=".28"/></g>`;
+  o+=`<g class="neon"><g filter="url(#neonGlow)"><use href="#amp" x="${X}" y="${Y}" width="${W}" height="${H}" fill="#ffa43a" stroke="#ffa43a" stroke-width=".35" stroke-linejoin="round"/></g>
+       <use href="#amp" x="${X}" y="${Y}" width="${W}" height="${H}" fill="#ffe7bd" stroke="#ffe7bd" stroke-width=".12" stroke-linejoin="round" opacity=".92"/></g>`;
   /* the dot buzzes on its own */
   o+=`<circle class="buzz" cx="${f(X+51.56*K)}" cy="${f(Y+2.39*K)}" r="${f(2.6*K)}" fill="#ffe3a8" filter="url(#neonGlow)"/>`;
   /* cables slung from the frame down to the tower, beacons on the corners */
