@@ -1091,6 +1091,9 @@ body:not([data-view="home"]) #home{opacity:1!important;height:0!important}
 .card-top,.card-sub{display:none!important}
 .card-txt{padding-top:14px!important}
 .rb-bq2,.rb-bt{font-family:"Newsreader",Georgia,serif!important;font-weight:400!important;font-size:clamp(18px,1.5vw,21px)!important;line-height:1.5!important;letter-spacing:0!important;max-width:46ch!important}
+#log,#log *,#skip{font-family:"Chakra Petch",sans-serif!important;letter-spacing:.08em!important}
+#log{font-weight:500!important}
+#log .lk{display:inline-block;width:12.5em}
 </style>
 <script>(()=>{const set=()=>document.documentElement.style.setProperty('--vh',innerHeight+'px');set();addEventListener('resize',set);addEventListener('load',set);if(window.ResizeObserver)new ResizeObserver(set).observe(document.documentElement);if(window.visualViewport)visualViewport.addEventListener('resize',set)})();</script>
 </head>
@@ -1828,7 +1831,7 @@ const lines=[
   ['POWER ............... ','OK'],
   ['OPTICS .............. ','OK'],
   ['ATMOSPHERE .......... ','HAZE 82%'],
-  ['WORK INDEX .......... ','6 FILES'],
+  ['WORK INDEX .......... ','4 FILES'],
   ['READY','']
 ];
 const log=document.getElementById('log'),B=document.body;
@@ -1838,7 +1841,7 @@ function finish(){timers.forEach(clearTimeout);timers=[];B.className='ready';doc
 function play(){
   timers.forEach(clearTimeout);timers=[];
   scrollTo(0,0);document.documentElement.classList.add('lock');B.className='';log.innerHTML='';
-  lines.forEach(([a,b],i)=>at(250+i*260,()=>{log.innerHTML+=`${a}<span class="ok">${b}</span>\n`}));
+  lines.forEach(([a,b],i)=>at(250+i*260,()=>{const k=a.replace(/\s*\.+\s*$/,'');log.innerHTML+=(b?`<span class="lk">${k}</span>`:k)+`<span class="ok">${b}</span>\n`}));
   at(1900,()=>B.classList.add('draw'));
   at(3500,()=>B.classList.add('seam'));
   at(3900,()=>B.classList.add('open'));
