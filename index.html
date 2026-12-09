@@ -1096,6 +1096,18 @@ body:not([data-view="home"]) #home{opacity:1!important;height:0!important}
 #log .lk{display:inline-block;width:12.5em}
 .card-img:not(.card-msg){width:min(440px,150%)!important;height:min(280px,34vh)!important;left:0!important;right:auto!important}
 .card-img:not(.card-msg) img{object-fit:cover}
+
+/* photo strips: page scroll stays free; the bar is the control */
+.hpin.native .hpin-track{cursor:auto}
+.hpin.native .hpin-ui{padding-top:14px!important;padding-bottom:14px!important;margin-top:6px!important;cursor:ew-resize;touch-action:pan-y}
+.hpin-bar{height:2px!important;border-radius:3px;background:rgba(120,110,95,.25)!important;transition:height .2s,background .2s}
+.hpin-bar i{top:0!important;height:100%!important;border-radius:3px;transition:height .2s,background .2s}
+.hpin:hover .hpin-bar{height:4px!important}
+.hpin-ui:hover .hpin-bar,.hpin-ui.on .hpin-bar{height:10px!important;background:rgba(120,110,95,.18)!important}
+.hpin-ui:hover .hpin-bar i,.hpin-ui.on .hpin-bar i{background:var(--pr)!important}
+.ms .hpin-ui:hover .hpin-bar i,.ms .hpin-ui.on .hpin-bar i{background:#2350B8!important}
+.hpin-ui:hover .hpin-hint{color:var(--pr)}
+.hpin-ui:hover .hpin-hint .hh-dot{animation-duration:1.2s}
 </style>
 <script>(()=>{const set=()=>document.documentElement.style.setProperty('--vh',innerHeight+'px');set();addEventListener('resize',set);addEventListener('load',set);if(window.ResizeObserver)new ResizeObserver(set).observe(document.documentElement);if(window.visualViewport)visualViewport.addEventListener('resize',set)})();</script>
 </head>
@@ -2588,14 +2600,17 @@ cs.forEach((c,i)=>c.animate([{opacity:0},{opacity:1}],{duration:500,delay:1500+i
 
 
 
-<script>(()=>{document.querySelectorAll('[data-hpin]').forEach(h=>{h.classList.add('native');const tr=h.querySelector('.hpin-track'),n=h.querySelector('.hpin-n'),bar=h.querySelector('.hpin-bar i'),items=[...tr.children],N=items.length;
- const upd=()=>{if(!tr.clientWidth)return;const m=tr.scrollWidth-tr.clientWidth,x=tr.scrollLeft,p=m>0?x/m:0;if(m<4){bar.style.width='0%';return}bar.style.width=(p*100)+'%';let k=0;const L=tr.getBoundingClientRect().left;items.forEach((e,i)=>{if(e.getBoundingClientRect().left-L<=tr.clientWidth*.3)k=i});};
- tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});tr.querySelectorAll('img').forEach(i=>i.addEventListener('load',upd));addEventListener('resize',upd);upd();
- let down=false,sx=0,sl=0,moved=0;tr.style.cursor='grab';
- tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;sx=e.clientX;sl=tr.scrollLeft;tr.style.cursor='grabbing';e.preventDefault()});
- addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx;moved=Math.max(moved,Math.abs(d));tr.scrollLeft=sl-d});
- addEventListener('pointerup',()=>{if(!down)return;down=false;tr.style.cursor='grab'});
- tr.querySelectorAll('img').forEach(i=>i.draggable=false)})})();</script>
+<script>(()=>{document.querySelectorAll('[data-hpin]').forEach(h=>{h.classList.add('native');const tr=h.querySelector('.hpin-track'),ui=h.querySelector('.hpin-ui'),barEl=h.querySelector('.hpin-bar'),bar=h.querySelector('.hpin-bar i');
+ const upd=()=>{if(!tr.clientWidth)return;const m=tr.scrollWidth-tr.clientWidth;if(m<4){bar.style.width='100%';bar.style.left='0';return}const v=tr.clientWidth/tr.scrollWidth,p=tr.scrollLeft/m;bar.style.width=(v*100)+'%';bar.style.left=(p*(1-v)*100)+'%'};
+ tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});tr.querySelectorAll('img').forEach(i=>{i.addEventListener('load',upd);i.draggable=false});addEventListener('resize',upd);upd();
+ /* wheel over the scroll bar moves the strip; everywhere else the page scrolls normally */
+ ui.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,m=tr.scrollWidth-tr.clientWidth;if((d<0&&tr.scrollLeft<=0)||(d>0&&tr.scrollLeft>=m-1))return;e.preventDefault();tr.scrollLeft+=d*1.4},{passive:false});
+ /* click or drag on the bar to jump, like a scrollbar */
+ let down=false;const seek=x=>{const r=barEl.getBoundingClientRect(),m=tr.scrollWidth-tr.clientWidth;tr.scrollLeft=Math.min(1,Math.max(0,(x-r.left)/r.width))*m};
+ ui.addEventListener('pointerdown',e=>{down=true;ui.classList.add('on');seek(e.clientX);ui.setPointerCapture(e.pointerId)});
+ ui.addEventListener('pointermove',e=>{if(down)seek(e.clientX)});
+ const up=()=>{down=false;ui.classList.remove('on')};ui.addEventListener('pointerup',up);ui.addEventListener('pointercancel',up);
+ ui.setAttribute('title','Scroll here to browse')})})();</script>
 <script>(()=>{function mbApply(svg,p){svg.querySelectorAll('[data-m]').forEach(el=>{const a=+el.dataset.a,b=+el.dataset.b;let t=Math.min(1,Math.max(0,(p-a)/(b-a)));const e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const m=el.dataset.m;
  if(m==='draw'){if(!el._L){el._L=el.getTotalLength()||1;el.style.strokeDasharray=el._L}el.style.strokeDashoffset=el._L*(1-e);el.style.opacity=t>0?1:0}
  else if(m==='fade'){el.style.opacity=e}
